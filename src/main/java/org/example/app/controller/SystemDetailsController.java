@@ -8,6 +8,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.net.InetAddress;
+import java.util.Arrays;
 
 @WebServlet("/details")
 public class SystemDetailsController extends HttpServlet {
@@ -29,17 +31,28 @@ public class SystemDetailsController extends HttpServlet {
                             <body>
                             
                             <h1>Available Processors - %d</h1>
-                            <h1>Total memory - %d</h1>
-                            <h1>Free memory - %d</h1>
-                            <h1>Max memory - %d</h1>
+                            <h1>Total memory - %.2f MB</h1>
+                            <h1>Free memory - %.2f MB</h1>
+                            <h1>Max memory - %.2f MB</h1>
+                            <h1>OS Name - %s </h1>
+                            <h1>IP information - %s : %s</h1>
                             
                             </body>
                             </html>""",
                     curRuntime.availableProcessors(),
-                    curRuntime.totalMemory(),
-                    curRuntime.freeMemory(),
-                    curRuntime.maxMemory()
-            ));
+                    convertToMBytes(curRuntime.totalMemory()),
+                    convertToMBytes(curRuntime.freeMemory()),
+                    convertToMBytes(curRuntime.maxMemory()),
+                    System.getProperty("os.name"),
+                    InetAddress.getLocalHost().getHostName(),
+                    InetAddress.getLocalHost().getHostAddress()
+
+                    ));
+
         }
+    }
+
+    private float convertToMBytes(float bytes) {
+        return (bytes / 1024) / 1024;
     }
 }
